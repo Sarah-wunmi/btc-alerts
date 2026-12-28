@@ -48,9 +48,10 @@ def events(m1):
 
 
 def send(text):
-    body = urllib.parse.urlencode({"chat_id": os.environ["TELEGRAM_CHAT_ID"], "text": text}).encode()
-    url = f"https://api.telegram.org/bot{os.environ['TELEGRAM_TOKEN']}/sendMessage"
-    urllib.request.urlopen(url, body, timeout=20).read()
+    body = json.dumps({"content": text}).encode()
+    req = urllib.request.Request(os.environ["DISCORD_WEBHOOK_URL"].strip(), body,
+                                 {"Content-Type": "application/json", "User-Agent": "btc-alerts/1.0"})
+    urllib.request.urlopen(req, timeout=20).read()
 
 
 def record(t, path="trades.csv"):
